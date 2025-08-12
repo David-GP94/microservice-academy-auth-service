@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: auth-service
+  config:
+    import: configserver:http://localhost:8890
+
+eureka:
+  instance:
+    hostname: Auth-Service
+    prefer-ip-address: false
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      authService:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10000
+
+logging:
+  level:
+    org.springframework: DEBUG
